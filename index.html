@@ -91,11 +91,11 @@ nav{position:fixed;z-index:20;top:18px;left:0;right:0;display:flex;gap:8px;justi
 </main>
 <main id="view-projects" hidden>
 <style>
-#strip{display:flex;gap:10px;align-items:flex-start;overflow-x:auto;padding:88px var(--pad) 16px;scrollbar-width:thin;scrollbar-color:var(--orange) var(--mist)}
+#strip{--on:min(560px,58svh);--tt:clamp(26px,3vw,44px);box-sizing:border-box;height:calc(150px + var(--on) + var(--tt)*1.1);display:flex;gap:10px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding:88px var(--pad) 16px;scrollbar-width:thin;scrollbar-color:var(--orange) var(--mist)}
 .card{flex:none;width:clamp(130px,14vw,212px);border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .card img{width:100%;height:clamp(190px,34svh,300px);object-fit:cover;border-radius:18px;transition:height .5s cubic-bezier(.2,.8,.2,1),border-radius .5s,opacity .4s}
-.card strong{display:block;margin-top:14px;font-weight:600;font-size:19px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .4s}.card span{display:block;color:var(--grey);opacity:0;transition:opacity .4s;white-space:nowrap}
-.card.on{width:min(640px,78vw)}.card.on img{height:min(560px,58svh);border-radius:28px}.card.on strong{font:700 clamp(26px,3vw,44px)/1.1 Anybody,sans-serif;letter-spacing:-.03em}.card.on span{opacity:1}
+.card strong{display:block;margin-top:14px;font-weight:600;font-size:19px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:tA .45s both}@keyframes tA{from{opacity:0}}@keyframes tB{from{opacity:0;translate:0 10px}}.card span{display:block;color:var(--grey);opacity:0;transition:opacity .4s;white-space:nowrap}
+.card.on{width:min(640px,78vw)}.card.on img{height:min(560px,58svh);border-radius:28px}.card.on strong{font:700 clamp(26px,3vw,44px)/1.1 Anybody,sans-serif;letter-spacing:-.03em;animation:tB .5s .08s both cubic-bezier(.2,.8,.2,1)}.card.on span{opacity:1}@media(prefers-reduced-motion:reduce){.card strong,.card.on strong{animation:none}}
 #strip:has(.on) .card:not(.on) img{opacity:.72}
 .arr{display:flex;gap:8px;margin-left:auto;margin-right:20px}.arr button{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:none;font:inherit;font-size:22px;cursor:pointer;transition:background .25s,color .25s,transform .25s}.arr button:hover{background:var(--orange);transform:scale(1.08)}.arr button:active{transform:scale(.92)}
 .ph1{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;padding:clamp(48px,6.5vw,104px) var(--pad) 26px}.ph1 h2{font-size:clamp(48px,8.6vw,130px)}
